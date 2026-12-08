@@ -120,7 +120,7 @@
     <div class="card-peek">♡</div>
     <div class="env-front"></div>
     <div class="env-flap"></div>
-    <div class="wax">L</div>
+    <div class="wax">C</div>
   </div>
   <p class="tap">break the seal</p>
 </section>
@@ -137,7 +137,7 @@
       <li><p>Talking to you always brings me comfort and puts a smile on my face.</p></li>
     </ol>
     <p>There's one more thing, but first, a small game.</p>
-    <p class="sign">Lalo</p>
+    <p class="sign">Charbel</p>
   </div>
   <button class="btn" id="next1">Turn the page</button>
 </section>
@@ -239,7 +239,7 @@ let first=null,lock=false,found=0;
 function buildGame(){const g=$('grid');g.innerHTML='';found=0;first=null;lock=false;
   const deck=[...CARDS,...CARDS].map(c=>({...c})).sort(()=>Math.random()-.5);
   deck.forEach(c=>{const t=document.createElement('div');t.className='tile';t.dataset.k=c.k;
-    t.innerHTML=`<div class="tile-in"><div class="face back"><span>L</span></div><div class="face front" style="background:${c.bg}"><div class="ic"${c.k==='bday'?' style="font-family:Cormorant Garamond;font-size:2.4rem;font-weight:600"':''}>${c.ic}</div><div class="lb">${c.lb}</div></div></div>`;
+    t.innerHTML=`<div class="tile-in"><div class="face back"><span>C</span></div><div class="face front" style="background:${c.bg}"><div class="ic"${c.k==='bday'?' style="font-family:Cormorant Garamond;font-size:2.4rem;font-weight:600"':''}>${c.ic}</div><div class="lb">${c.lb}</div></div></div>`;
     t.onclick=()=>pick(t,c);g.appendChild(t)})}
 function pick(t,c){if(lock||t.classList.contains('flip')||t.classList.contains('done'))return;t.classList.add('flip');
   if(!first){first={t,c};return}
