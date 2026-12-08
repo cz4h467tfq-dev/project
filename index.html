@@ -3,265 +3,257 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>A letter for you 💌</title>
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+<title>For you</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --blue:#6fa8ff; --purple:#a678ff; --pink:#ff8fc8;
-    --ink:#2b2340; --paper:#fffaf5;
+    --cream:#fbf6ef; --paper:#fffdf9; --ink:#2e2a3a; --soft:#7b7290;
+    --blue:#8fb4ea; --purple:#b49be8; --pink:#f2a7c9; --wax:#8d5bd1;
   }
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-  html,body{height:100%;overflow:hidden}
+  html,body{min-height:100%}
   body{
-    font-family:'Quicksand',sans-serif;color:#fff;
-    background:linear-gradient(180deg,#0e1033 0%,#2a1a5e 45%,#5b2a7a 75%,#b9558f 100%);
-    display:flex;align-items:center;justify-content:center;
+    font-family:'Cormorant Garamond',serif;color:var(--ink);background:var(--cream);
+    min-height:100svh;display:flex;align-items:center;justify-content:center;overflow-x:hidden;
   }
-  #sky{position:fixed;inset:0;z-index:0}
-  .scene{position:relative;z-index:2;width:min(92vw,440px);display:none;flex-direction:column;align-items:center;text-align:center;animation:fadeUp .9s ease both}
-  .scene.active{display:flex}
-  @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-  h1,h2{font-family:'Dancing Script',cursive;font-weight:700}
-  h1{font-size:2.6rem;line-height:1.1;margin-bottom:.4rem;
-     background:linear-gradient(90deg,var(--blue),var(--purple),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
-  h2{font-size:2.1rem;margin-bottom:.8rem}
-  .hint{opacity:.75;font-size:.95rem;margin-top:1rem}
+  /* watercolour washes */
+  .wash{position:fixed;border-radius:50%;filter:blur(70px);opacity:.55;z-index:0;animation:drift 18s ease-in-out infinite alternate}
+  .w1{width:60vmax;height:60vmax;background:var(--blue);top:-25vmax;left:-20vmax}
+  .w2{width:55vmax;height:55vmax;background:var(--purple);bottom:-25vmax;right:-20vmax;animation-delay:-6s}
+  .w3{width:40vmax;height:40vmax;background:var(--pink);top:40%;left:55%;animation-delay:-12s;opacity:.45}
+  @keyframes drift{to{transform:translate(6vmax,-4vmax) scale(1.1)}}
+  .grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.25;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E")}
+
+  .scene{position:relative;z-index:2;width:min(90vw,420px);display:none;flex-direction:column;align-items:center;text-align:center;padding:2rem 0}
+  .scene.active{display:flex;animation:in 1s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes in{from{opacity:0;transform:translateY(18px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+
+  .eyebrow{font-family:'Inter',sans-serif;font-size:.68rem;letter-spacing:.32em;text-transform:uppercase;color:var(--soft)}
+  .script{font-family:'Pinyon Script',cursive;font-weight:400}
+  h1{font-weight:500;font-size:2.4rem;line-height:1.1;margin:.6rem 0 .3rem}
+  h1 em{font-style:italic;color:var(--wax)}
+  .rule{width:46px;height:1px;background:var(--ink);opacity:.3;margin:1.1rem auto}
   .btn{
-    margin-top:1.4rem;border:0;cursor:pointer;font:600 1.05rem 'Quicksand',sans-serif;color:#fff;
-    padding:.85rem 1.8rem;border-radius:999px;
-    background:linear-gradient(90deg,var(--blue),var(--purple),var(--pink));
-    box-shadow:0 8px 24px rgba(166,120,255,.45);transition:transform .2s
+    margin-top:1.6rem;font-family:'Inter',sans-serif;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;
+    background:var(--ink);color:var(--cream);border:0;padding:1rem 2rem;border-radius:2px;cursor:pointer;transition:transform .2s,background .3s
   }
-  .btn:active{transform:scale(.95)}
-  .btn.ghost{background:rgba(255,255,255,.12);box-shadow:none;border:1px solid rgba(255,255,255,.35)}
+  .btn:hover{background:var(--wax)}
+  .btn:active{transform:scale(.97)}
+  .btn.line{background:transparent;color:var(--ink);border:1px solid rgba(46,42,58,.35)}
+  .btn.line:hover{background:rgba(46,42,58,.06)}
 
-  /* Envelope */
-  .envelope{position:relative;width:280px;height:185px;margin:2rem auto 0;cursor:pointer;animation:float 3s ease-in-out infinite}
-  @keyframes float{50%{transform:translateY(-10px)}}
-  .env-body{position:absolute;inset:0;background:linear-gradient(135deg,#c9b6ff,#ffc2e2);border-radius:10px;box-shadow:0 20px 40px rgba(0,0,0,.35)}
-  .env-body::before{content:"";position:absolute;left:0;right:0;bottom:0;height:100%;
-    background:linear-gradient(135deg,#b39cff,#ff9ed2);
-    clip-path:polygon(0 100%,50% 45%,100% 100%);border-radius:0 0 10px 10px}
-  .env-flap{position:absolute;left:0;right:0;top:0;height:60%;transform-origin:top;
-    background:linear-gradient(180deg,#a68cff,#e58ac4);clip-path:polygon(0 0,100% 0,50% 100%);transition:transform .7s ease;z-index:3}
-  .seal{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);z-index:4;font-size:2.2rem;transition:opacity .4s;filter:drop-shadow(0 3px 6px rgba(0,0,0,.3))}
-  .envelope.open .env-flap{transform:rotateX(180deg)}
-  .envelope.open .seal{opacity:0}
+  /* ---------- Envelope ---------- */
+  .env{position:relative;width:300px;height:200px;margin-top:2.2rem;perspective:900px;cursor:pointer}
+  .env-back,.env-front,.env-flap{position:absolute;left:0;width:100%}
+  .env-back{inset:0;background:#efe6da;border-radius:4px;box-shadow:0 30px 60px -20px rgba(46,42,58,.35)}
+  .env-front{bottom:0;height:100%;z-index:3;
+    background:linear-gradient(160deg,#f7efe4,#ece1d3);
+    clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%);border-radius:4px}
+  .env-flap{top:0;height:58%;z-index:4;transform-origin:top;transition:transform .9s cubic-bezier(.5,0,.2,1),z-index 0s .45s;
+    background:linear-gradient(180deg,#f3ebdf,#e6d9c8);clip-path:polygon(0 0,100% 0,50% 100%)}
+  .env.open .env-flap{transform:rotateX(180deg);z-index:1}
+  .card-peek{position:absolute;left:8%;right:8%;top:10%;bottom:8%;background:var(--paper);z-index:2;border-radius:2px;
+    transition:transform 1s cubic-bezier(.5,0,.2,1) .5s;display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:var(--wax)}
+  .env.open .card-peek{transform:translateY(-55%)}
+  .wax{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);z-index:5;width:58px;height:58px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#b58cf0,var(--wax) 55%,#5e3a95);
+    box-shadow:0 4px 10px rgba(0,0,0,.25), inset 0 -3px 6px rgba(0,0,0,.25);
+    display:flex;align-items:center;justify-content:center;color:#f4e9ff;font-family:'Pinyon Script',cursive;font-size:1.9rem;transition:opacity .4s,transform .4s}
+  .env.open .wax{opacity:0;transform:translate(-50%,-50%) scale(1.4)}
+  .tap{margin-top:1.6rem;font-style:italic;color:var(--soft);animation:pulse 2.4s ease-in-out infinite}
+  @keyframes pulse{50%{opacity:.4}}
 
-  /* Letter */
-  .letter{
-    background:var(--paper);color:var(--ink);border-radius:14px;padding:1.8rem 1.5rem 1.5rem;width:100%;
-    text-align:left;box-shadow:0 20px 50px rgba(0,0,0,.4);position:relative;
-    max-height:78vh;overflow:auto
-  }
-  .letter::before{content:"";position:absolute;inset:8px;border:1.5px dashed #d8c6ff;border-radius:10px;pointer-events:none}
-  .letter h2{color:#7a4fd6;text-align:center}
-  .letter p{line-height:1.6;margin:.75rem 0;opacity:0;transform:translateY(8px);transition:all .8s ease}
-  .letter p.show{opacity:1;transform:none}
-  .letter .num{font-family:'Dancing Script',cursive;font-size:1.35rem;color:var(--pink);margin-right:.25rem}
-  .letter .sig{font-family:'Dancing Script',cursive;font-size:1.5rem;text-align:right;color:#7a4fd6}
+  /* ---------- Letter ---------- */
+  .letter{background:var(--paper);width:100%;padding:2.4rem 1.8rem 2rem;text-align:left;
+    box-shadow:0 1px 0 rgba(0,0,0,.04),0 40px 80px -30px rgba(46,42,58,.35);position:relative}
+  .letter::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(90deg,transparent 49.6%,rgba(46,42,58,.04) 50%,transparent 50.4%)}
+  .letter .greet{font-family:'Pinyon Script',cursive;font-size:2.3rem;color:var(--wax);margin-bottom:.6rem}
+  .letter p{font-size:1.18rem;line-height:1.55;margin:.9rem 0;opacity:0;transform:translateY(6px);transition:opacity 1s,transform 1s}
+  .letter p.on{opacity:1;transform:none}
+  .letter ol{list-style:none;counter-reset:n}
+  .letter li{counter-increment:n;position:relative;padding-left:2.1rem}
+  .letter li::before{content:"0" counter(n);position:absolute;left:0;top:.2rem;font-family:'Inter',sans-serif;font-size:.68rem;letter-spacing:.1em;color:var(--purple)}
+  .letter .sign{text-align:right;font-family:'Pinyon Script',cursive;font-size:1.9rem;color:var(--ink)}
+  #next1{opacity:0;pointer-events:none;transition:opacity .8s}
 
-  /* Game */
-  #gameWrap{position:relative;width:100%;aspect-ratio:3/4;max-height:66vh;border-radius:18px;overflow:hidden;
-    background:linear-gradient(180deg,rgba(111,168,255,.18),rgba(255,143,200,.18));border:1px solid rgba(255,255,255,.25);touch-action:none}
-  #game{width:100%;height:100%;display:block}
-  .hud{display:flex;justify-content:space-between;width:100%;margin-bottom:.6rem;font-weight:600}
-  .bar{height:8px;flex:1;margin:0 .8rem;align-self:center;background:rgba(255,255,255,.18);border-radius:9px;overflow:hidden}
-  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--purple),var(--pink));transition:width .3s}
+  /* ---------- Memory game ---------- */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;width:100%;margin-top:1.4rem}
+  .tile{aspect-ratio:3/4;perspective:700px;cursor:pointer}
+  .tile-in{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.4,.1,.2,1);transform-style:preserve-3d}
+  .tile.flip .tile-in,.tile.done .tile-in{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .back{background:var(--paper);border:1px solid rgba(46,42,58,.12);box-shadow:0 10px 24px -14px rgba(46,42,58,.4)}
+  .back::before{content:"";position:absolute;inset:7px;border:1px solid rgba(180,155,232,.45);border-radius:3px}
+  .back span{font-family:'Pinyon Script',cursive;font-size:1.6rem;color:var(--purple)}
+  .front{transform:rotateY(180deg);color:#fff;box-shadow:0 10px 24px -14px rgba(46,42,58,.5)}
+  .front .ic{font-size:1.9rem;line-height:1}
+  .front .lb{font-family:'Inter',sans-serif;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;margin-top:.5rem}
+  .tile.done .front{outline:2px solid #fff;outline-offset:-6px}
+  .note{min-height:3.2rem;margin-top:1.2rem;font-style:italic;font-size:1.12rem;color:var(--soft);transition:opacity .4s}
+  .moves{font-family:'Inter',sans-serif;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);margin-top:.4rem}
 
-  /* Honest + ask */
-  .card{background:rgba(255,255,255,.1);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-    border:1px solid rgba(255,255,255,.22);border-radius:20px;padding:1.8rem 1.4rem;width:100%}
-  .card p{line-height:1.65;margin:.6rem 0}
-  .big-q{font-family:'Dancing Script',cursive;font-size:2.4rem;line-height:1.15;margin:.4rem 0 .2rem}
-  .row{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
-  .song{display:inline-flex;align-items:center;gap:.5rem;margin-top:1rem;padding:.5rem .9rem;border-radius:999px;
-    background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-size:.9rem}
-  .tiny{font-size:.85rem;opacity:.7;margin-top:.8rem}
+  /* ---------- Honest / Ask ---------- */
+  .page{background:var(--paper);width:100%;padding:2.6rem 1.8rem;box-shadow:0 40px 80px -30px rgba(46,42,58,.35)}
+  .page p{font-size:1.2rem;line-height:1.6;margin:.8rem 0}
+  .q{font-size:2.6rem;line-height:1.1;font-weight:500;margin:.4rem 0}
+  .q em{font-family:'Pinyon Script',cursive;font-style:normal;color:var(--wax);font-size:3.2rem;display:block;margin-top:.3rem}
+  .row{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap}
+  .song{display:inline-block;margin-top:1.4rem;font-family:'Inter',sans-serif;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--ink);text-decoration:none;border-bottom:1px solid var(--purple);padding-bottom:.25rem}
+  .ps{font-style:italic;color:var(--soft);font-size:1.05rem;margin-top:1.2rem}
+  #petals{position:fixed;inset:0;pointer-events:none;z-index:1}
 </style>
 </head>
 <body>
-<canvas id="sky"></canvas>
+<div class="wash w1"></div><div class="wash w2"></div><div class="wash w3"></div>
+<div class="grain"></div>
+<canvas id="petals"></canvas>
 
-<!-- 1. Envelope -->
-<section class="scene active" id="s-envelope">
-  <h1>Someone left you a letter</h1>
-  <p class="hint">tap the envelope to open it</p>
-  <div class="envelope" id="envelope">
-    <div class="env-body"></div>
+<!-- 1 · Envelope -->
+<section class="scene active" id="s1">
+  <span class="eyebrow">Hand delivered</span>
+  <h1>A letter, <em>for you</em></h1>
+  <div class="env" id="env">
+    <div class="env-back"></div>
+    <div class="card-peek">♡</div>
+    <div class="env-front"></div>
     <div class="env-flap"></div>
-    <div class="seal">💜</div>
+    <div class="wax">L</div>
   </div>
+  <p class="tap">break the seal</p>
 </section>
 
-<!-- 2. Letter -->
-<section class="scene" id="s-letter">
+<!-- 2 · Letter -->
+<section class="scene" id="s2">
   <div class="letter" id="letter">
-    <h2>Hi you,</h2>
-    <p>I wasn't sure how to say this out loud, so I made it into something instead. Here are a few things that are true:</p>
-    <p><span class="num">1.</span> Every time I see you, I find another reason to admire you.</p>
-    <p><span class="num">2.</span> Even a little time spent with you can make an ordinary day feel special.</p>
-    <p><span class="num">3.</span> I genuinely like you, and with every passing day, my feelings grow a little stronger.</p>
-    <p><span class="num">4.</span> Talking to you always brings me comfort and puts a smile on my face.</p>
-    <p>Before I get to the real reason for this letter, Cookie needs your help with something 🐶</p>
-    <p class="sig">— Lalo</p>
+    <div class="greet">Hi you,</div>
+    <p>I've never been great at saying things out loud, so I wrote them down instead. Four things that are simply true:</p>
+    <ol>
+      <li><p>Every time I see you, I find another reason to admire you.</p></li>
+      <li><p>Even a little time spent with you can make an ordinary day feel special.</p></li>
+      <li><p>I genuinely like you, and with every passing day, my feelings grow a little stronger.</p></li>
+      <li><p>Talking to you always brings me comfort and puts a smile on my face.</p></li>
+    </ol>
+    <p>There's one more thing, but first, a small game.</p>
+    <p class="sign">Lalo</p>
   </div>
-  <button class="btn" id="toGame" style="opacity:0;pointer-events:none;transition:opacity .6s">Help Cookie →</button>
+  <button class="btn" id="next1">Turn the page</button>
 </section>
 
-<!-- 3. Mini game -->
-<section class="scene" id="s-game">
-  <h2>Help Cookie catch 16 hearts</h2>
-  <div class="hud"><span id="score">0</span><div class="bar"><i id="bar"></i></div><span>16 💗</span></div>
-  <div id="gameWrap"><canvas id="game"></canvas></div>
-  <p class="hint">drag left &amp; right · 16, like August 16th</p>
+<!-- 3 · Memory game -->
+<section class="scene" id="s3">
+  <span class="eyebrow">A small game</span>
+  <h1>Match the <em>pairs</em></h1>
+  <div class="grid" id="grid"></div>
+  <div class="note" id="note">Every card is a little piece of you.</div>
+  <div class="moves" id="moves">0 pairs of 6</div>
 </section>
 
-<!-- 4. Honest part -->
-<section class="scene" id="s-honest">
-  <div class="card">
-    <h2>Okay, the honest part</h2>
-    <p>I know you might like someone else, or maybe you just don't see me that way, and that's completely okay. I'm not expecting a yes. Honestly, I'm kind of expecting a no.</p>
-    <p>But I'd regret it way more if I never asked. You deserve to be asked properly, by someone who means it.</p>
-    <p>So whatever you answer, no pressure and no weirdness, I promise.</p>
-    <button class="btn" id="toAsk">Okay, ask me</button>
+<!-- 4 · Honest -->
+<section class="scene" id="s4">
+  <div class="page">
+    <span class="eyebrow">Before I ask</span>
+    <div class="rule"></div>
+    <p>I know you might like someone else, or maybe you just don't see me that way, and that's completely okay.</p>
+    <p>I'm honestly expecting a no. But I'd regret it far more if I never asked, and you deserve to be asked properly, by someone who means it.</p>
+    <p>Whatever you answer, there's no pressure and nothing will be weird. I promise.</p>
+    <button class="btn" id="next2">I'm ready</button>
   </div>
 </section>
 
-<!-- 5. The ask -->
-<section class="scene" id="s-ask">
-  <div class="card">
-    <p style="opacity:.8">So…</p>
-    <div class="big-q">Will you go to prom with me?</div>
+<!-- 5 · Ask -->
+<section class="scene" id="s5">
+  <div class="page">
+    <span class="eyebrow">So, here it is</span>
+    <div class="q">Will you go to prom <em>with me?</em></div>
+    <div class="rule"></div>
     <div class="row">
-      <button class="btn" id="yes">Yes 💗</button>
-      <button class="btn ghost" id="no">No, sorry</button>
+      <button class="btn" id="yes">Yes</button>
+      <button class="btn line" id="no">No, sorry</button>
     </div>
   </div>
 </section>
 
-<!-- 6a. Yes -->
-<section class="scene" id="s-yes">
-  <div class="card">
-    <div class="big-q">You said yes?!</div>
-    <p>I'm genuinely so happy right now. Thank you. I'll make sure it's a night worth it.</p>
-    <p>Cookie approves too 🐶💜</p>
-    <a class="song" href="https://www.youtube.com/results?search_query=GIMS+Ciel" target="_blank" rel="noopener">🎧 Soundtrack for this moment: Ciel, GIMS</a>
-    <p class="tiny">P.S. You can screenshot this and send it to me 😄</p>
+<!-- 6a · Yes -->
+<section class="scene" id="s6">
+  <div class="page">
+    <span class="eyebrow">You said yes</span>
+    <div class="q"><em>Thank you.</em></div>
+    <p>I'm genuinely so happy right now. I'll do my best to make it a night worth remembering.</p>
+    <p>Cookie approves too.</p>
+    <a class="song" href="https://www.youtube.com/results?search_query=GIMS+Ciel" target="_blank" rel="noopener">Play the soundtrack · Ciel, GIMS</a>
+    <p class="ps">P.S. screenshot this and send it to me.</p>
   </div>
 </section>
 
-<!-- 6b. No -->
-<section class="scene" id="s-no">
-  <div class="card">
-    <h2>That's completely okay</h2>
-    <p>Thank you for reading all of this and for being honest. It really means a lot.</p>
-    <p>Nothing changes between us. I still think you're amazing, and I hope you have the best prom night.</p>
-    <a class="song" href="https://www.youtube.com/results?search_query=GIMS+Ciel" target="_blank" rel="noopener">🎧 Ciel, GIMS · because you love it</a>
+<!-- 6b · No -->
+<section class="scene" id="s7">
+  <div class="page">
+    <span class="eyebrow">That's okay</span>
+    <div class="q"><em>Thank you for reading.</em></div>
+    <p>Really. It means a lot that you got all the way here, and that you were honest with me.</p>
+    <p>Nothing changes between us. I still think you're wonderful, and I hope your prom night is perfect.</p>
+    <a class="song" href="https://www.youtube.com/results?search_query=GIMS+Ciel" target="_blank" rel="noopener">Ciel, GIMS · because you love it</a>
   </div>
 </section>
 
 <script>
-/* ---------- Starry sky background ---------- */
-const sky=document.getElementById('sky'),sx=sky.getContext('2d');
-let stars=[],petals=[],W,H;
-function resize(){W=sky.width=innerWidth*devicePixelRatio;H=sky.height=innerHeight*devicePixelRatio;
-  stars=Array.from({length:140},()=>({x:Math.random()*W,y:Math.random()*H*.8,r:Math.random()*1.6+.3,t:Math.random()*6}))}
-addEventListener('resize',resize);resize();
-const COLORS=['#6fa8ff','#a678ff','#ff8fc8'];
-function burst(n=40){for(let i=0;i<n;i++)petals.push({x:W/2,y:H/2,vx:(Math.random()-.5)*14,vy:(Math.random()-.9)*14,life:120,c:COLORS[i%3],s:Math.random()*8+6})}
-function rain(n=4){for(let i=0;i<n;i++)petals.push({x:Math.random()*W,y:-20,vx:(Math.random()-.5)*2,vy:Math.random()*2+2,life:600,c:COLORS[i%3],s:Math.random()*8+6})}
-function heart(ctx,x,y,s,c){ctx.save();ctx.translate(x,y);ctx.scale(s/16,s/16);ctx.fillStyle=c;ctx.beginPath();
-  ctx.moveTo(0,5);ctx.bezierCurveTo(-14,-6,-6,-16,0,-8);ctx.bezierCurveTo(6,-16,14,-6,0,5);ctx.fill();ctx.restore()}
-let raining=false;
-(function loopSky(){
-  sx.clearRect(0,0,W,H);
-  for(const s of stars){s.t+=.03;sx.globalAlpha=.4+.6*Math.abs(Math.sin(s.t));sx.fillStyle='#fff';sx.beginPath();sx.arc(s.x,s.y,s.r*devicePixelRatio,0,7);sx.fill()}
-  sx.globalAlpha=1;
-  if(raining&&Math.random()<.3)rain(1);
-  petals=petals.filter(p=>p.life-->0&&p.y<H+40);
-  for(const p of petals){p.x+=p.vx;p.y+=p.vy;p.vy+=.12;if(p.vy>4)p.vy=4;heart(sx,p.x,p.y,p.s*devicePixelRatio,p.c)}
-  requestAnimationFrame(loopSky)})();
+const $=id=>document.getElementById(id);
+function go(id){document.querySelectorAll('.scene').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');scrollTo(0,0)}
 
-/* ---------- Scene switching ---------- */
-function go(id){document.querySelectorAll('.scene').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active')}
+/* petals */
+const cv=$('petals'),cx=cv.getContext('2d');let P=[],pouring=false;
+function rs(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio}addEventListener('resize',rs);rs();
+const PC=['#8fb4ea','#b49be8','#f2a7c9','#ffffff'];
+function drop(n,fromTop=true){for(let i=0;i<n;i++)P.push({x:Math.random()*cv.width,y:fromTop?-20:cv.height*.5,vx:(Math.random()-.5)*1.2,vy:Math.random()*1.4+.8,
+  r:Math.random()*Math.PI,vr:(Math.random()-.5)*.05,s:(Math.random()*6+5)*devicePixelRatio,c:PC[i%4],ph:Math.random()*6})}
+(function loop(){cx.clearRect(0,0,cv.width,cv.height);if(pouring&&Math.random()<.25)drop(1);
+  P=P.filter(p=>p.y<cv.height+30);
+  for(const p of P){p.ph+=.03;p.x+=p.vx+Math.sin(p.ph)*.6;p.y+=p.vy*devicePixelRatio;p.r+=p.vr;
+    cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.globalAlpha=.85;
+    cx.beginPath();cx.ellipse(0,0,p.s,p.s*.55,0,0,7);cx.fill();cx.restore()}
+  requestAnimationFrame(loop)})();
 
-/* Envelope */
-const env=document.getElementById('envelope');
-env.onclick=()=>{if(env.classList.contains('open'))return;env.classList.add('open');burst(30);
-  setTimeout(()=>{go('s-letter');revealLetter()},900)};
+/* 1 envelope */
+$('env').onclick=function(){if(this.classList.contains('open'))return;this.classList.add('open');drop(25);
+  setTimeout(()=>{go('s2');reveal()},1700)};
 
-function revealLetter(){
-  const ps=[...document.querySelectorAll('#letter p')];
-  ps.forEach((p,i)=>setTimeout(()=>{p.classList.add('show');p.scrollIntoView({behavior:'smooth',block:'nearest'})},500+i*1300));
-  setTimeout(()=>{const b=document.getElementById('toGame');b.style.opacity=1;b.style.pointerEvents='auto'},500+ps.length*1300);
-}
-document.getElementById('toGame').onclick=()=>{go('s-game');startGame()};
+/* 2 letter */
+function reveal(){const ps=[...document.querySelectorAll('#letter p')];
+  ps.forEach((p,i)=>setTimeout(()=>p.classList.add('on'),400+i*1200));
+  setTimeout(()=>{$('next1').style.opacity=1;$('next1').style.pointerEvents='auto'},400+ps.length*1200)}
+$('next1').onclick=()=>{go('s3');buildGame()};
 
-/* ---------- Mini game: Cookie catches hearts ---------- */
-const gc=document.getElementById('game'),g=gc.getContext('2d'),wrap=document.getElementById('gameWrap');
-let gw,gh,dog,items,score,running,spawnT;
-const GOAL=16;
-function sizeGame(){const r=wrap.getBoundingClientRect();gw=gc.width=r.width*devicePixelRatio;gh=gc.height=r.height*devicePixelRatio}
-function startGame(){sizeGame();dog={x:gw/2,w:gw*.2};items=[];score=0;running=true;spawnT=0;updateHud();requestAnimationFrame(tick)}
-function updateHud(){document.getElementById('score').textContent=score;document.getElementById('bar').style.width=(score/GOAL*100)+'%'}
-function moveTo(clientX){const r=gc.getBoundingClientRect();dog.x=Math.max(dog.w/2,Math.min(gw-dog.w/2,(clientX-r.left)*devicePixelRatio))}
-wrap.addEventListener('pointerdown',e=>moveTo(e.clientX));
-wrap.addEventListener('pointermove',e=>moveTo(e.clientX));
-wrap.addEventListener('touchmove',e=>{moveTo(e.touches[0].clientX);e.preventDefault()},{passive:false});
+/* 3 memory game */
+const CARDS=[
+  {k:'cookie',ic:'🐶',lb:'Cookie',bg:'linear-gradient(150deg,#d9b48f,#b98a63)',msg:'Cookie, obviously the best dog.'},
+  {k:'bday',ic:'16',lb:'August',bg:'linear-gradient(150deg,#b49be8,#8d5bd1)',msg:'August 16th. Already remembered.'},
+  {k:'ciel',ic:'☁️',lb:'Ciel',bg:'linear-gradient(150deg,#a9c6f0,#7d9fe0)',msg:'Ciel by GIMS. Your song.'},
+  {k:'blue',ic:'💙',lb:'Blue',bg:'linear-gradient(150deg,#9dc0f2,#6f97dc)',msg:'Blue, like the sky.'},
+  {k:'purple',ic:'💜',lb:'Purple',bg:'linear-gradient(150deg,#c4aef0,#9a76dc)',msg:'Purple, a little bit of magic.'},
+  {k:'pink',ic:'🩷',lb:'Pink',bg:'linear-gradient(150deg,#f6bcd6,#e58bb5)',msg:'Pink, soft and warm, like you.'}
+];
+let first=null,lock=false,found=0;
+function buildGame(){const g=$('grid');g.innerHTML='';found=0;first=null;lock=false;
+  const deck=[...CARDS,...CARDS].map(c=>({...c})).sort(()=>Math.random()-.5);
+  deck.forEach(c=>{const t=document.createElement('div');t.className='tile';t.dataset.k=c.k;
+    t.innerHTML=`<div class="tile-in"><div class="face back"><span>L</span></div><div class="face front" style="background:${c.bg}"><div class="ic"${c.k==='bday'?' style="font-family:Cormorant Garamond;font-size:2.4rem;font-weight:600"':''}>${c.ic}</div><div class="lb">${c.lb}</div></div></div>`;
+    t.onclick=()=>pick(t,c);g.appendChild(t)})}
+function pick(t,c){if(lock||t.classList.contains('flip')||t.classList.contains('done'))return;t.classList.add('flip');
+  if(!first){first={t,c};return}
+  const a=first;first=null;
+  if(a.c.k===c.k){a.t.classList.add('done');t.classList.add('done');found++;
+    const n=$('note');n.style.opacity=0;setTimeout(()=>{n.textContent=c.msg;n.style.opacity=1},200);
+    $('moves').textContent=found+' pairs of 6';drop(6);
+    if(found===6)setTimeout(()=>{$('note').textContent='All of them. You know yourself well.';setTimeout(()=>go('s4'),1800)},900)}
+  else{lock=true;setTimeout(()=>{a.t.classList.remove('flip');t.classList.remove('flip');lock=false},850)}}
 
-function drawCookie(x,y,w){
-  const s=w/100;g.save();g.translate(x,y);g.scale(s,s);
-  // ears
-  g.fillStyle='#8a5a3c';g.beginPath();g.ellipse(-34,-30,14,26,-.4,0,7);g.ellipse(34,-30,14,26,.4,0,7);g.fill();
-  // head
-  g.fillStyle='#d9a066';g.beginPath();g.ellipse(0,-20,40,34,0,0,7);g.fill();
-  // muzzle
-  g.fillStyle='#f6dcc0';g.beginPath();g.ellipse(0,-6,22,16,0,0,7);g.fill();
-  // eyes
-  g.fillStyle='#2b2340';g.beginPath();g.arc(-15,-28,5,0,7);g.arc(15,-28,5,0,7);g.fill();
-  g.fillStyle='#fff';g.beginPath();g.arc(-13,-30,1.8,0,7);g.arc(17,-30,1.8,0,7);g.fill();
-  // nose + smile
-  g.fillStyle='#2b2340';g.beginPath();g.ellipse(0,-12,6,4.5,0,0,7);g.fill();
-  g.strokeStyle='#2b2340';g.lineWidth=2.5;g.beginPath();g.arc(-5,-6,5,0,Math.PI*.9);g.stroke();g.beginPath();g.arc(5,-6,5,Math.PI*.1,Math.PI);g.stroke();
-  // blush
-  g.fillStyle='rgba(255,143,200,.6)';g.beginPath();g.ellipse(-26,-12,6,4,0,0,7);g.ellipse(26,-12,6,4,0,0,7);g.fill();
-  // basket
-  g.fillStyle='#a678ff';g.beginPath();g.moveTo(-46,12);g.lineTo(46,12);g.lineTo(36,40);g.lineTo(-36,40);g.closePath();g.fill();
-  g.fillStyle='#6fa8ff';g.fillRect(-48,8,96,8);
-  g.fillStyle='#fff';g.font='bold 14px Quicksand';g.textAlign='center';g.fillText('COOKIE',0,32);
-  g.restore();
-}
-function tick(){
-  if(!running)return;
-  g.clearRect(0,0,gw,gh);
-  spawnT-=1;
-  if(spawnT<=0){spawnT=38+Math.random()*22;
-    const bad=Math.random()<.18;
-    items.push({x:Math.random()*(gw*.8)+gw*.1,y:-20,v:(2.2+Math.random()*1.6+score*.08)*devicePixelRatio,bad,c:COLORS[Math.floor(Math.random()*3)],r:Math.random()*Math.PI})}
-  const dy=gh-gw*.12;
-  for(const it of items){it.y+=it.v;it.r+=.05;
-    if(it.bad){g.font=`${26*devicePixelRatio}px serif`;g.textAlign='center';g.fillText('🌧️',it.x,it.y)}
-    else heart(g,it.x,it.y,26*devicePixelRatio,it.c);
-    if(!it.hit&&it.y>dy-gw*.06&&it.y<dy+gw*.03&&Math.abs(it.x-dog.x)<dog.w/2){
-      it.hit=true;
-      if(it.bad){score=Math.max(0,score-1)}else{score++;}
-      updateHud();
-    }}
-  items=items.filter(i=>!i.hit&&i.y<gh+30);
-  drawCookie(dog.x,dy,dog.w);
-  if(score>=GOAL){running=false;burst(60);
-    g.fillStyle='rgba(14,16,51,.55)';g.fillRect(0,0,gw,gh);
-    g.fillStyle='#fff';g.textAlign='center';g.font=`700 ${34*devicePixelRatio}px 'Dancing Script'`;
-    g.fillText('Cookie is so proud of you!',gw/2,gh/2);
-    setTimeout(()=>go('s-honest'),1800);return}
-  requestAnimationFrame(tick)
-}
-
-/* ---------- The ask ---------- */
-document.getElementById('toAsk').onclick=()=>go('s-ask');
-document.getElementById('yes').onclick=()=>{go('s-yes');burst(90);raining=true};
-document.getElementById('no').onclick=()=>go('s-no');
+/* 4–6 */
+$('next2').onclick=()=>go('s5');
+$('yes').onclick=()=>{go('s6');drop(60);pouring=true};
+$('no').onclick=()=>go('s7');
 </script>
 </body>
 </html>
