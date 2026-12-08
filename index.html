@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A letter for you 💌</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#6fa8ff; --purple:#a678ff; --pink:#ff8fc8;
+    --ink:#2b2340; --paper:#fffaf5;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;overflow:hidden}
+  body{
+    font-family:'Quicksand',sans-serif;color:#fff;
+    background:linear-gradient(180deg,#0e1033 0%,#2a1a5e 45%,#5b2a7a 75%,#b9558f 100%);
+    display:flex;align-items:center;justify-content:center;
+  }
+  #sky{position:fixed;inset:0;z-index:0}
+  .scene{position:relative;z-index:2;width:min(92vw,440px);display:none;flex-direction:column;align-items:center;text-align:center;animation:fadeUp .9s ease both}
+  .scene.active{display:flex}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  h1,h2{font-family:'Dancing Script',cursive;font-weight:700}
+  h1{font-size:2.6rem;line-height:1.1;margin-bottom:.4rem;
+     background:linear-gradient(90deg,var(--blue),var(--purple),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+  h2{font-size:2.1rem;margin-bottom:.8rem}
+  .hint{opacity:.75;font-size:.95rem;margin-top:1rem}
+  .btn{
+    margin-top:1.4rem;border:0;cursor:pointer;font:600 1.05rem 'Quicksand',sans-serif;color:#fff;
+    padding:.85rem 1.8rem;border-radius:999px;
+    background:linear-gradient(90deg,var(--blue),var(--purple),var(--pink));
+    box-shadow:0 8px 24px rgba(166,120,255,.45);transition:transform .2s
+  }
+  .btn:active{transform:scale(.95)}
+  .btn.ghost{background:rgba(255,255,255,.12);box-shadow:none;border:1px solid rgba(255,255,255,.35)}
+
+  /* Envelope */
+  .envelope{position:relative;width:280px;height:185px;margin:2rem auto 0;cursor:pointer;animation:float 3s ease-in-out infinite}
+  @keyframes float{50%{transform:translateY(-10px)}}
+  .env-body{position:absolute;inset:0;background:linear-gradient(135deg,#c9b6ff,#ffc2e2);border-radius:10px;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+  .env-body::before{content:"";position:absolute;left:0;right:0;bottom:0;height:100%;
+    background:linear-gradient(135deg,#b39cff,#ff9ed2);
+    clip-path:polygon(0 100%,50% 45%,100% 100%);border-radius:0 0 10px 10px}
+  .env-flap{position:absolute;left:0;right:0;top:0;height:60%;transform-origin:top;
+    background:linear-gradient(180deg,#a68cff,#e58ac4);clip-path:polygon(0 0,100% 0,50% 100%);transition:transform .7s ease;z-index:3}
+  .seal{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);z-index:4;font-size:2.2rem;transition:opacity .4s;filter:drop-shadow(0 3px 6px rgba(0,0,0,.3))}
+  .envelope.open .env-flap{transform:rotateX(180deg)}
+  .envelope.open .seal{opacity:0}
+
+  /* Letter */
+  .letter{
+    background:var(--paper);color:var(--ink);border-radius:14px;padding:1.8rem 1.5rem 1.5rem;width:100%;
+    text-align:left;box-shadow:0 20px 50px rgba(0,0,0,.4);position:relative;
+    max-height:78vh;overflow:auto
+  }
+  .letter::before{content:"";position:absolute;inset:8px;border:1.5px dashed #d8c6ff;border-radius:10px;pointer-events:none}
+  .letter h2{color:#7a4fd6;text-align:center}
+  .letter p{line-height:1.6;margin:.75rem 0;opacity:0;transform:translateY(8px);transition:all .8s ease}
+  .letter p.show{opacity:1;transform:none}
+  .letter .num{font-family:'Dancing Script',cursive;font-size:1.35rem;color:var(--pink);margin-right:.25rem}
+  .letter .sig{font-family:'Dancing Script',cursive;font-size:1.5rem;text-align:right;color:#7a4fd6}
+
+  /* Game */
+  #gameWrap{position:relative;width:100%;aspect-ratio:3/4;max-height:66vh;border-radius:18px;overflow:hidden;
+    background:linear-gradient(180deg,rgba(111,168,255,.18),rgba(255,143,200,.18));border:1px solid rgba(255,255,255,.25);touch-action:none}
+  #game{width:100%;height:100%;display:block}
+  .hud{display:flex;justify-content:space-between;width:100%;margin-bottom:.6rem;font-weight:600}
+  .bar{height:8px;flex:1;margin:0 .8rem;align-self:center;background:rgba(255,255,255,.18);border-radius:9px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--purple),var(--pink));transition:width .3s}
+
+  /* Honest + ask */
+  .card{background:rgba(255,255,255,.1);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.22);border-radius:20px;padding:1.8rem 1.4rem;width:100%}
+  .card p{line-height:1.65;margin:.6rem 0}
+  .big-q{font-family:'Dancing Script',cursive;font-size:2.4rem;line-height:1.15;margin:.4rem 0 .2rem}
+  .row{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+  .song{display:inline-flex;align-items:center;gap:.5rem;margin-top:1rem;padding:.5rem .9rem;border-radius:999px;
+    background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-size:.9rem}
+  .tiny{font-size:.85rem;opacity:.7;margin-top:.8rem}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+
+<!-- 1. Envelope -->
+<section class="scene active" id="s-envelope">
+  <h1>Someone left you a letter</h1>
+  <p class="hint">tap the envelope to open it</p>
+  <div class="envelope" id="envelope">
+    <div class="env-body"></div>
+    <div class="env-flap"></div>
+    <div class="seal">💜</div>
+  </div>
+</section>
+
+<!-- 2. Letter -->
+<section class="scene" id="s-letter">
+  <div class="letter" id="letter">
+    <h2>Hi you,</h2>
+    <p>I wasn't sure how to say this out loud, so I made it into something instead. Here are a few things that are true:</p>
+    <p><span class="num">1.</span> Every time I see you, I find another reason to admire you.</p>
+    <p><span class="num">2.</span> Even a little time spent with you can make an ordinary day feel special.</p>
+    <p><span class="num">3.</span> I genuinely like you, and with every passing day, my feelings grow a little stronger.</p>
+    <p><span class="num">4.</span> Talking to you always brings me comfort and puts a smile on my face.</p>
+    <p>Before I get to the real reason for this letter, Cookie needs your help with something 🐶</p>
+    <p class="sig">— Lalo</p>
+  </div>
+  <button class="btn" id="toGame" style="opacity:0;pointer-events:none;transition:opacity .6s">Help Cookie →</button>
+</section>
+
+<!-- 3. Mini game -->
+<section class="scene" id="s-game">
+  <h2>Help Cookie catch 16 hearts</h2>
+  <div class="hud"><span id="score">0</span><div class="bar"><i id="bar"></i></div><span>16 💗</span></div>
+  <div id="gameWrap"><canvas id="game"></canvas></div>
+  <p class="hint">drag left &amp; right · 16, like August 16th</p>
+</section>
+
+<!-- 4. Honest part -->
+<section class="scene" id="s-honest">
+  <div class="card">
+    <h2>Okay, the honest part</h2>
+    <p>I know you might like someone else, or maybe you just don't see me that way, and that's completely okay. I'm not expecting a yes. Honestly, I'm kind of expecting a no.</p>
+    <p>But I'd regret it way more if I never asked. You deserve to be asked properly, by someone who means it.</p>
+    <p>So whatever you answer, no pressure and no weirdness, I promise.</p>
+    <button class="btn" id="toAsk">Okay, ask me</button>
+  </div>
+</section>
+
+<!-- 5. The ask -->
+<section class="scene" id="s-ask">
+  <div class="card">
+    <p style="opacity:.8">So…</p>
+    <div class="big-q">Will you go to prom with me?</div>
+    <div class="row">
+      <button class="btn" id="yes">Yes 💗</button>
+      <button class="btn ghost" id="no">No, sorry</button>
+    </div>
+  </div>
+</section>
+
+<!-- 6a. Yes -->
+<section class="scene" id="s-yes">
+  <div class="card">
+    <div class="big-q">You said yes?!</div>
+    <p>I'm genuinely so happy right now. Thank you. I'll make sure it's a night worth it.</p>
+    <p>Cookie approves too 🐶💜</p>
+    <a class="song" href="https://www.youtube.com/results?search_query=GIMS+Ciel" target="_blank" rel="noopener">🎧 Soundtrack for this moment: Ciel, GIMS</a>
+    <p class="tiny">P.S. You can screenshot this and send it to me 😄</p>
+  </div>
+</section>
+
+<!-- 6b. No -->
+<section class="scene" id="s-no">
+  <div class="card">
+    <h2>That's completely okay</h2>
+    <p>Thank you for reading all of this and for being honest. It really means a lot.</p>
+    <p>Nothing changes between us. I still think you're amazing, and I hope you have the best prom night.</p>
+    <a class="song" href="https://www.youtube.com/results?search_query=GIMS+Ciel" target="_blank" rel="noopener">🎧 Ciel, GIMS · because you love it</a>
+  </div>
+</section>
+
+<script>
+/* ---------- Starry sky background ---------- */
+const sky=document.getElementById('sky'),sx=sky.getContext('2d');
+let stars=[],petals=[],W,H;
+function resize(){W=sky.width=innerWidth*devicePixelRatio;H=sky.height=innerHeight*devicePixelRatio;
+  stars=Array.from({length:140},()=>({x:Math.random()*W,y:Math.random()*H*.8,r:Math.random()*1.6+.3,t:Math.random()*6}))}
+addEventListener('resize',resize);resize();
+const COLORS=['#6fa8ff','#a678ff','#ff8fc8'];
+function burst(n=40){for(let i=0;i<n;i++)petals.push({x:W/2,y:H/2,vx:(Math.random()-.5)*14,vy:(Math.random()-.9)*14,life:120,c:COLORS[i%3],s:Math.random()*8+6})}
+function rain(n=4){for(let i=0;i<n;i++)petals.push({x:Math.random()*W,y:-20,vx:(Math.random()-.5)*2,vy:Math.random()*2+2,life:600,c:COLORS[i%3],s:Math.random()*8+6})}
+function heart(ctx,x,y,s,c){ctx.save();ctx.translate(x,y);ctx.scale(s/16,s/16);ctx.fillStyle=c;ctx.beginPath();
+  ctx.moveTo(0,5);ctx.bezierCurveTo(-14,-6,-6,-16,0,-8);ctx.bezierCurveTo(6,-16,14,-6,0,5);ctx.fill();ctx.restore()}
+let raining=false;
+(function loopSky(){
+  sx.clearRect(0,0,W,H);
+  for(const s of stars){s.t+=.03;sx.globalAlpha=.4+.6*Math.abs(Math.sin(s.t));sx.fillStyle='#fff';sx.beginPath();sx.arc(s.x,s.y,s.r*devicePixelRatio,0,7);sx.fill()}
+  sx.globalAlpha=1;
+  if(raining&&Math.random()<.3)rain(1);
+  petals=petals.filter(p=>p.life-->0&&p.y<H+40);
+  for(const p of petals){p.x+=p.vx;p.y+=p.vy;p.vy+=.12;if(p.vy>4)p.vy=4;heart(sx,p.x,p.y,p.s*devicePixelRatio,p.c)}
+  requestAnimationFrame(loopSky)})();
+
+/* ---------- Scene switching ---------- */
+function go(id){document.querySelectorAll('.scene').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active')}
+
+/* Envelope */
+const env=document.getElementById('envelope');
+env.onclick=()=>{if(env.classList.contains('open'))return;env.classList.add('open');burst(30);
+  setTimeout(()=>{go('s-letter');revealLetter()},900)};
+
+function revealLetter(){
+  const ps=[...document.querySelectorAll('#letter p')];
+  ps.forEach((p,i)=>setTimeout(()=>{p.classList.add('show');p.scrollIntoView({behavior:'smooth',block:'nearest'})},500+i*1300));
+  setTimeout(()=>{const b=document.getElementById('toGame');b.style.opacity=1;b.style.pointerEvents='auto'},500+ps.length*1300);
+}
+document.getElementById('toGame').onclick=()=>{go('s-game');startGame()};
+
+/* ---------- Mini game: Cookie catches hearts ---------- */
+const gc=document.getElementById('game'),g=gc.getContext('2d'),wrap=document.getElementById('gameWrap');
+let gw,gh,dog,items,score,running,spawnT;
+const GOAL=16;
+function sizeGame(){const r=wrap.getBoundingClientRect();gw=gc.width=r.width*devicePixelRatio;gh=gc.height=r.height*devicePixelRatio}
+function startGame(){sizeGame();dog={x:gw/2,w:gw*.2};items=[];score=0;running=true;spawnT=0;updateHud();requestAnimationFrame(tick)}
+function updateHud(){document.getElementById('score').textContent=score;document.getElementById('bar').style.width=(score/GOAL*100)+'%'}
+function moveTo(clientX){const r=gc.getBoundingClientRect();dog.x=Math.max(dog.w/2,Math.min(gw-dog.w/2,(clientX-r.left)*devicePixelRatio))}
+wrap.addEventListener('pointerdown',e=>moveTo(e.clientX));
+wrap.addEventListener('pointermove',e=>moveTo(e.clientX));
+wrap.addEventListener('touchmove',e=>{moveTo(e.touches[0].clientX);e.preventDefault()},{passive:false});
+
+function drawCookie(x,y,w){
+  const s=w/100;g.save();g.translate(x,y);g.scale(s,s);
+  // ears
+  g.fillStyle='#8a5a3c';g.beginPath();g.ellipse(-34,-30,14,26,-.4,0,7);g.ellipse(34,-30,14,26,.4,0,7);g.fill();
+  // head
+  g.fillStyle='#d9a066';g.beginPath();g.ellipse(0,-20,40,34,0,0,7);g.fill();
+  // muzzle
+  g.fillStyle='#f6dcc0';g.beginPath();g.ellipse(0,-6,22,16,0,0,7);g.fill();
+  // eyes
+  g.fillStyle='#2b2340';g.beginPath();g.arc(-15,-28,5,0,7);g.arc(15,-28,5,0,7);g.fill();
+  g.fillStyle='#fff';g.beginPath();g.arc(-13,-30,1.8,0,7);g.arc(17,-30,1.8,0,7);g.fill();
+  // nose + smile
+  g.fillStyle='#2b2340';g.beginPath();g.ellipse(0,-12,6,4.5,0,0,7);g.fill();
+  g.strokeStyle='#2b2340';g.lineWidth=2.5;g.beginPath();g.arc(-5,-6,5,0,Math.PI*.9);g.stroke();g.beginPath();g.arc(5,-6,5,Math.PI*.1,Math.PI);g.stroke();
+  // blush
+  g.fillStyle='rgba(255,143,200,.6)';g.beginPath();g.ellipse(-26,-12,6,4,0,0,7);g.ellipse(26,-12,6,4,0,0,7);g.fill();
+  // basket
+  g.fillStyle='#a678ff';g.beginPath();g.moveTo(-46,12);g.lineTo(46,12);g.lineTo(36,40);g.lineTo(-36,40);g.closePath();g.fill();
+  g.fillStyle='#6fa8ff';g.fillRect(-48,8,96,8);
+  g.fillStyle='#fff';g.font='bold 14px Quicksand';g.textAlign='center';g.fillText('COOKIE',0,32);
+  g.restore();
+}
+function tick(){
+  if(!running)return;
+  g.clearRect(0,0,gw,gh);
+  spawnT-=1;
+  if(spawnT<=0){spawnT=38+Math.random()*22;
+    const bad=Math.random()<.18;
+    items.push({x:Math.random()*(gw*.8)+gw*.1,y:-20,v:(2.2+Math.random()*1.6+score*.08)*devicePixelRatio,bad,c:COLORS[Math.floor(Math.random()*3)],r:Math.random()*Math.PI})}
+  const dy=gh-gw*.12;
+  for(const it of items){it.y+=it.v;it.r+=.05;
+    if(it.bad){g.font=`${26*devicePixelRatio}px serif`;g.textAlign='center';g.fillText('🌧️',it.x,it.y)}
+    else heart(g,it.x,it.y,26*devicePixelRatio,it.c);
+    if(!it.hit&&it.y>dy-gw*.06&&it.y<dy+gw*.03&&Math.abs(it.x-dog.x)<dog.w/2){
+      it.hit=true;
+      if(it.bad){score=Math.max(0,score-1)}else{score++;}
+      updateHud();
+    }}
+  items=items.filter(i=>!i.hit&&i.y<gh+30);
+  drawCookie(dog.x,dy,dog.w);
+  if(score>=GOAL){running=false;burst(60);
+    g.fillStyle='rgba(14,16,51,.55)';g.fillRect(0,0,gw,gh);
+    g.fillStyle='#fff';g.textAlign='center';g.font=`700 ${34*devicePixelRatio}px 'Dancing Script'`;
+    g.fillText('Cookie is so proud of you!',gw/2,gh/2);
+    setTimeout(()=>go('s-honest'),1800);return}
+  requestAnimationFrame(tick)
+}
+
+/* ---------- The ask ---------- */
+document.getElementById('toAsk').onclick=()=>go('s-ask');
+document.getElementById('yes').onclick=()=>{go('s-yes');burst(90);raining=true};
+document.getElementById('no').onclick=()=>go('s-no');
+</script>
+</body>
+</html>
