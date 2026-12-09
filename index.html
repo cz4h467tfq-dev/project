@@ -104,12 +104,26 @@
     color:var(--ink);text-decoration:none;border-bottom:1px solid var(--purple);padding-bottom:.25rem}
   .ps{font-style:italic;color:var(--soft);font-size:1.05rem;margin-top:1.2rem}
   #petals{position:fixed;inset:0;pointer-events:none;z-index:1}
+
+  /* music mini player */
+  #music{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:.6rem;
+    background:rgba(255,253,249,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:6px 10px 6px 6px;border-radius:10px;
+    box-shadow:0 12px 30px -12px rgba(46,42,58,.45);opacity:0;transform:translateY(20px);transition:all .6s;pointer-events:none}
+  #music.show{opacity:1;transform:none;pointer-events:auto}
+  #yt{width:96px;height:54px;border-radius:6px;overflow:hidden;background:#000}
+  #yt iframe{width:100%;height:100%;display:block}
+  #music .t{font-family:'Inter',sans-serif;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);line-height:1.5}
+  #music .t b{display:block;color:var(--ink);font-size:.72rem;letter-spacing:.1em}
+  #mbtn{width:34px;height:34px;border-radius:50%;border:0;background:var(--ink);color:var(--cream);font-size:.9rem;cursor:pointer;flex:none}
+  #mbtn.nudge{animation:nudge 1.2s ease-in-out infinite}
+  @keyframes nudge{50%{transform:scale(1.15);background:var(--wax)}}
 </style>
 </head>
 <body>
 <div class="wash w1"></div><div class="wash w2"></div><div class="wash w3"></div>
 <div class="grain"></div>
 <canvas id="petals"></canvas>
+<div id="music"><div id="yt"><div id="ytp"></div></div><div class="t"><b>Ciel</b>GIMS</div><button id="mbtn" aria-label="Play or pause music">▶</button></div>
 
 <!-- 1 · Envelope -->
 <section class="scene active" id="s1">
@@ -197,8 +211,24 @@ function drop(n,fromTop=true){for(let i=0;i<n;i++)P.push({x:Math.random()*cv.wid
     cx.beginPath();cx.ellipse(0,0,p.s,p.s*.55,0,0,7);cx.fill();cx.restore()}
   requestAnimationFrame(loop)})();
 
+
+/* ---------- Music: GIMS - Ciel ---------- */
+const VIDS=['QS0A-CjRdAE','KG6ft_YDp5k','4symHNMiKr8']; // official uploads, tried in order if one won't embed
+let yt=null,ytReady=false,vi=0,wantPlay=false;
+const tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.head.appendChild(tag);
+window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('ytp',{videoId:VIDS[0],
+  playerVars:{playsinline:1,controls:0,rel:0,modestbranding:1,loop:1,playlist:VIDS[0]},
+  events:{onReady:()=>{ytReady=true;yt.setVolume(70);if(wantPlay)yt.playVideo()},
+    onStateChange:e=>{const playing=e.data===YT.PlayerState.PLAYING;$('mbtn').textContent=playing?'❚❚':'▶';if(playing)$('mbtn').classList.remove('nudge');
+      if(e.data===YT.PlayerState.ENDED){yt.seekTo(0);yt.playVideo()}},
+    onError:()=>{vi++;if(vi<VIDS.length){yt.loadVideoById(VIDS[vi])}}}})};
+function startMusic(){wantPlay=true;$('music').classList.add('show');
+  if(ytReady){yt.unMute();yt.playVideo()}
+  setTimeout(()=>{if(!ytReady||yt.getPlayerState()!==YT.PlayerState.PLAYING)$('mbtn').classList.add('nudge')},2500)}
+$('mbtn').onclick=()=>{if(!ytReady)return;if(yt.getPlayerState()===YT.PlayerState.PLAYING)yt.pauseVideo();else{yt.unMute();yt.playVideo()}};
+
 /* 1 envelope */
-$('env').onclick=function(){if(this.classList.contains('open'))return;this.classList.add('open');drop(25);
+$('env').onclick=function(){if(this.classList.contains('open'))return;startMusic();this.classList.add('open');drop(25);
   setTimeout(()=>{go('s2');reveal()},1700)};
 
 /* 2 letter */
