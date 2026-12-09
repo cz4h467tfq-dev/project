@@ -169,42 +169,10 @@
     <span class="eyebrow">So, here it is</span>
     <div class="q">Will you go to prom <em>with me?</em></div>
     <div class="rule"></div>
-    <div class="row">
-      <button class="btn" id="yes">Yes</button>
-      <button class="btn line" id="no">No, sorry</button>
-    </div>
-    <div id="confirm" style="display:none">
-      <p style="margin-top:1.2rem">You picked <b id="pickTxt"></b>.<br>Once you lock it, it can't be changed,<br>and it'll be sent to Charbel.</p>
-      <div class="row">
-        <button class="btn" id="lockBtn">Lock my answer</button>
-        <button class="btn line" id="backBtn">Go back</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 6a · Yes -->
-<section class="scene" id="s6">
-  <div class="page">
-    <span class="eyebrow">You said yes</span>
-    <div class="q"><em>Thank you.</em></div>
-    <p>I'm genuinely so happy right now. I'll do my best to make it a night worth remembering.</p>
-    <p>Cookie approves too.</p>
-    <a class="song" href="https://www.youtube.com/results?search_query=GIMS+Ciel" target="_blank" rel="noopener">Play the soundtrack · Ciel, GIMS</a>
-    <p class="ps">P.S. screenshot this and send it to me.</p>
-    <p class="locked eyebrow" style="margin-top:1.4rem">🔒 Answer locked</p>
-  </div>
-</section>
-
-<!-- 6b · No -->
-<section class="scene" id="s7">
-  <div class="page">
-    <span class="eyebrow">That's okay</span>
-    <div class="q"><em>Thank you for reading.</em></div>
-    <p>Really. It means a lot that you got all the way here, and that you were honest with me.</p>
-    <p>Nothing changes between us. I still think you're wonderful, and I hope your prom night is perfect.</p>
-    <a class="song" href="https://www.youtube.com/results?search_query=GIMS+Ciel" target="_blank" rel="noopener">Ciel, GIMS · because you love it</a>
-    <p class="locked eyebrow" style="margin-top:1.4rem">🔒 Answer locked</p>
+    <p>No buttons here. Take your time, think about it, and answer me by text whenever you're ready.</p>
+    <p>Whatever your answer is, it's okay. Thank you for reading all of this.</p>
+    <p class="sign" style="font-family:'Pinyon Script',cursive;font-size:1.9rem;margin-top:1rem">Charbel</p>
+    <a class="song" href="https://www.youtube.com/results?search_query=GIMS+Ciel" target="_blank" rel="noopener">While you think · Ciel, GIMS</a>
   </div>
 </section>
 
@@ -260,24 +228,8 @@ function pick(t,c){if(lock||t.classList.contains('flip')||t.classList.contains('
   else{lock=true;setTimeout(()=>{a.t.classList.remove('flip');t.classList.remove('flip');lock=false},850)}}
 
 /* 4–6 */
-$('next2').onclick=()=>go('s5');
-/* answer: pick, confirm, lock forever on this device */
-const KEY='prom-answer-charbel';
-let answer=null;
-function store(v){try{localStorage.setItem(KEY,v)}catch(e){}}
-function stored(){try{return localStorage.getItem(KEY)}catch(e){return null}}
-function choose(v){answer=v;$('pickTxt').textContent=v==='yes'?'Yes':'No';
-  document.querySelector('#s5 .row').style.display='none';$('confirm').style.display='block'}
-function show(v,celebrate){if(v==='yes'){go('s6');if(celebrate)drop(60);pouring=true}else go('s7')}
-$('yes').onclick=()=>choose('yes');
-$('no').onclick=()=>choose('no');
-$('backBtn').onclick=()=>{answer=null;$('confirm').style.display='none';document.querySelector('#s5 .row').style.display='flex'};
-const NTFY='https://ntfy.sh/charbel-prom-1bd304f854';
-function notify(v){try{fetch(NTFY,{method:'POST',keepalive:true,headers:{'Title':'Prom answer','Tags':v==='yes'?'tada,purple_heart':'cloud'},
-  body:v==='yes'?'She said YES! 💜':'She said no. Be proud you asked.'})}catch(e){}}
-$('lockBtn').onclick=()=>{store(answer);notify(answer);show(answer,true)};
-/* already answered? skip straight to the locked answer */
-const prev=stored();if(prev==='yes'||prev==='no')show(prev,false);
+$('next2').onclick=()=>{go('s5');drop(30)};
+
 </script>
 </body>
 </html>
