@@ -174,7 +174,7 @@
       <button class="btn line" id="no">No, sorry</button>
     </div>
     <div id="confirm" style="display:none">
-      <p style="margin-top:1.2rem">You picked <b id="pickTxt"></b>.<br>Once you lock it, it can't be changed.</p>
+      <p style="margin-top:1.2rem">You picked <b id="pickTxt"></b>.<br>Once you lock it, it can't be changed,<br>and it'll be sent to Charbel.</p>
       <div class="row">
         <button class="btn" id="lockBtn">Lock my answer</button>
         <button class="btn line" id="backBtn">Go back</button>
@@ -272,7 +272,10 @@ function show(v,celebrate){if(v==='yes'){go('s6');if(celebrate)drop(60);pouring=
 $('yes').onclick=()=>choose('yes');
 $('no').onclick=()=>choose('no');
 $('backBtn').onclick=()=>{answer=null;$('confirm').style.display='none';document.querySelector('#s5 .row').style.display='flex'};
-$('lockBtn').onclick=()=>{store(answer);show(answer,true)};
+const NTFY='https://ntfy.sh/charbel-prom-1bd304f854';
+function notify(v){try{fetch(NTFY,{method:'POST',keepalive:true,headers:{'Title':'Prom answer','Tags':v==='yes'?'tada,purple_heart':'cloud'},
+  body:v==='yes'?'She said YES! 💜':'She said no. Be proud you asked.'})}catch(e){}}
+$('lockBtn').onclick=()=>{store(answer);notify(answer);show(answer,true)};
 /* already answered? skip straight to the locked answer */
 const prev=stored();if(prev==='yes'||prev==='no')show(prev,false);
 </script>
