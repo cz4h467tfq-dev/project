@@ -173,6 +173,13 @@
       <button class="btn" id="yes">Yes</button>
       <button class="btn line" id="no">No, sorry</button>
     </div>
+    <div id="confirm" style="display:none">
+      <p style="margin-top:1.2rem">You picked <b id="pickTxt"></b>.<br>Once you lock it, it can't be changed.</p>
+      <div class="row">
+        <button class="btn" id="lockBtn">Lock my answer</button>
+        <button class="btn line" id="backBtn">Go back</button>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -185,6 +192,7 @@
     <p>Cookie approves too.</p>
     <a class="song" href="https://www.youtube.com/results?search_query=GIMS+Ciel" target="_blank" rel="noopener">Play the soundtrack · Ciel, GIMS</a>
     <p class="ps">P.S. screenshot this and send it to me.</p>
+    <p class="locked eyebrow" style="margin-top:1.4rem">🔒 Answer locked</p>
   </div>
 </section>
 
@@ -196,6 +204,7 @@
     <p>Really. It means a lot that you got all the way here, and that you were honest with me.</p>
     <p>Nothing changes between us. I still think you're wonderful, and I hope your prom night is perfect.</p>
     <a class="song" href="https://www.youtube.com/results?search_query=GIMS+Ciel" target="_blank" rel="noopener">Ciel, GIMS · because you love it</a>
+    <p class="locked eyebrow" style="margin-top:1.4rem">🔒 Answer locked</p>
   </div>
 </section>
 
@@ -252,8 +261,20 @@ function pick(t,c){if(lock||t.classList.contains('flip')||t.classList.contains('
 
 /* 4–6 */
 $('next2').onclick=()=>go('s5');
-$('yes').onclick=()=>{go('s6');drop(60);pouring=true};
-$('no').onclick=()=>go('s7');
+/* answer: pick, confirm, lock forever on this device */
+const KEY='prom-answer-charbel';
+let answer=null;
+function store(v){try{localStorage.setItem(KEY,v)}catch(e){}}
+function stored(){try{return localStorage.getItem(KEY)}catch(e){return null}}
+function choose(v){answer=v;$('pickTxt').textContent=v==='yes'?'Yes':'No';
+  document.querySelector('#s5 .row').style.display='none';$('confirm').style.display='block'}
+function show(v,celebrate){if(v==='yes'){go('s6');if(celebrate)drop(60);pouring=true}else go('s7')}
+$('yes').onclick=()=>choose('yes');
+$('no').onclick=()=>choose('no');
+$('backBtn').onclick=()=>{answer=null;$('confirm').style.display='none';document.querySelector('#s5 .row').style.display='flex'};
+$('lockBtn').onclick=()=>{store(answer);show(answer,true)};
+/* already answered? skip straight to the locked answer */
+const prev=stored();if(prev==='yes'||prev==='no')show(prev,false);
 </script>
 </body>
 </html>
