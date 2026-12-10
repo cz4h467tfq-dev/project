@@ -25,6 +25,8 @@
   .line{position:fixed;left:0;right:0;top:16svh;text-align:center;color:#8e939c;font-style:italic;font-weight:300;
     font-size:clamp(1.3rem,5.6vw,1.8rem);letter-spacing:.04em;opacity:0;animation:fade 6s ease 2.5s forwards}
   @keyframes fade{to{opacity:.75}}
+  .l2{display:block;margin-top:1.1em;font-size:.82em;line-height:1.45;opacity:0;animation:fade2 5s ease 6s forwards}
+  @keyframes fade2{to{opacity:1}}
   .vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(110% 80% at 50% 50%,rgba(0,0,0,0) 50%,rgba(0,0,0,.6) 100%)}
 </style>
 </head>
@@ -33,7 +35,7 @@
 <div class="fog"></div>
 <div class="scene"><svg viewBox="0 0 400 700" preserveAspectRatio="xMidYMax meet" id="art"></svg></div>
 <canvas id="rain"></canvas>
-<div class="line">the letter was answered.</div>
+<div class="line">the letter was answered.<span class="l2">well, I really wanted it to be you,<br>but there's nothing I can do ❤️</span></div>
 <div class="vig"></div>
 
 <script>
