@@ -110,8 +110,6 @@
     background:rgba(255,253,249,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:6px 10px 6px 6px;border-radius:10px;
     box-shadow:0 12px 30px -12px rgba(46,42,58,.45);opacity:0;transform:translateY(20px);transition:all .6s;pointer-events:none}
   #music.show{opacity:1;transform:none;pointer-events:auto}
-  #yt{width:96px;height:54px;border-radius:6px;overflow:hidden;background:#000}
-  #yt iframe{width:100%;height:100%;display:block}
   #music .t{font-family:'Inter',sans-serif;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);line-height:1.5}
   #music .t b{display:block;color:var(--ink);font-size:.72rem;letter-spacing:.1em}
   #mbtn{width:34px;height:34px;border-radius:50%;border:0;background:var(--ink);color:var(--cream);font-size:.9rem;cursor:pointer;flex:none}
@@ -123,7 +121,7 @@
 <div class="wash w1"></div><div class="wash w2"></div><div class="wash w3"></div>
 <div class="grain"></div>
 <canvas id="petals"></canvas>
-<div id="music"><div id="yt"><div id="ytp"></div></div><div class="t"><b>Ciel</b>GIMS</div><button id="mbtn" aria-label="Play or pause music">▶</button></div>
+<div id="music"><div class="t"><b>♪</b>music</div><button id="mbtn" aria-label="Play or pause music">❚❚</button></div>
 
 <!-- 1 · Envelope -->
 <section class="scene active" id="s1">
@@ -211,7 +209,6 @@
     <div class="q"><em>Thank you.</em></div>
     <p>I'm genuinely so happy right now. I'll do my best to make it a night worth remembering.</p>
     <p>Cookie approves too.</p>
-    <a class="song" href="https://www.youtube.com/results?search_query=GIMS+Ciel" target="_blank" rel="noopener">Play the soundtrack · Ciel, GIMS</a>
     
     <p class="locked eyebrow" style="margin-top:1.4rem;font-size:.68rem">🔒 Answer locked</p>
   </div>
@@ -224,7 +221,6 @@
     <div class="q"><em>Thank you for reading.</em></div>
     <p>Really. It means a lot that you got all the way here, and that you were honest with me.</p>
     <p>Nothing changes between us. I still think you're wonderful, and I hope your prom night is perfect.</p>
-    <a class="song" href="https://www.youtube.com/results?search_query=GIMS+Ciel" target="_blank" rel="noopener">Ciel, GIMS · because you love it</a>
     <p class="locked eyebrow" style="margin-top:1.4rem;font-size:.68rem">🔒 Answer locked</p>
   </div>
 </section>
@@ -247,20 +243,34 @@ function drop(n,fromTop=true){for(let i=0;i<n;i++)P.push({x:Math.random()*cv.wid
   requestAnimationFrame(loop)})();
 
 
-/* ---------- Music: GIMS - Ciel ---------- */
-const VIDS=['QS0A-CjRdAE','KG6ft_YDp5k','4symHNMiKr8']; // official uploads, tried in order if one won't embed
-let yt=null,ytReady=false,vi=0,wantPlay=false;
-const tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';document.head.appendChild(tag);
-window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('ytp',{videoId:VIDS[0],
-  playerVars:{playsinline:1,controls:0,rel:0,modestbranding:1,loop:1,playlist:VIDS[0]},
-  events:{onReady:()=>{ytReady=true;yt.setVolume(70);if(wantPlay)yt.playVideo()},
-    onStateChange:e=>{const playing=e.data===YT.PlayerState.PLAYING;$('mbtn').textContent=playing?'❚❚':'▶';if(playing)$('mbtn').classList.remove('nudge');
-      if(e.data===YT.PlayerState.ENDED){yt.seekTo(0);yt.playVideo()}},
-    onError:()=>{vi++;if(vi<VIDS.length){yt.loadVideoById(VIDS[vi])}}}})};
-function startMusic(){wantPlay=true;$('music').classList.add('show');
-  if(ytReady){yt.unMute();yt.playVideo()}
-  setTimeout(()=>{if(!ytReady||yt.getPlayerState()!==YT.PlayerState.PLAYING)$('mbtn').classList.add('nudge')},2500)}
-$('mbtn').onclick=()=>{if(!ytReady)return;if(yt.getPlayerState()===YT.PlayerState.PLAYING)yt.pauseVideo();else{yt.unMute();yt.playVideo()}};
+/* ---------- Music (built in) ---------- */
+// built-in music (original): a soft piano waltz in F major, nothing to load, no ads
+const Music=(()=>{let ac,out,rev,next=0,step=0,timer,playing=false;const BPM=84,B=60/BPM;
+  const hz=m=>440*Math.pow(2,(m-69)/12);
+  function init(){ac=new (window.AudioContext||window.webkitAudioContext)();
+    const comp=ac.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=3;
+    out=ac.createGain();out.gain.value=0;out.connect(comp);comp.connect(ac.destination);
+    rev=ac.createConvolver();const len=ac.sampleRate*2.8,ir=ac.createBuffer(2,len,ac.sampleRate);
+    for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)}
+    rev.buffer=ir;const rg=ac.createGain();rg.gain.value=.35;rev.connect(rg);rg.connect(out)}
+  function send(n,wet){const g=ac.createGain();n.connect(g);g.connect(out);const w=ac.createGain();w.gain.value=wet;n.connect(w);w.connect(rev)}
+  function piano(m,t,dur,v,bell){const f=hz(m),g=ac.createGain(),lp=ac.createBiquadFilter();lp.type='lowpass';
+    lp.frequency.setValueAtTime(Math.min(7000,f*8),t);lp.frequency.exponentialRampToValueAtTime(Math.max(500,f*2),t+dur+.8);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(v*.4,t+.3);g.gain.exponentialRampToValueAtTime(.0008,t+dur+1.4);
+    const parts=bell?[[1,'sine',1],[4,'sine',.25],[2.76,'sine',.12]]:[[1,'triangle',1],[2,'sine',.3],[3,'sine',.1],[1.003,'sine',.4]];
+    parts.forEach(([k,ty,a])=>{const o=ac.createOscillator(),og=ac.createGain();o.type=ty;o.frequency.value=f*k;og.gain.value=a;o.connect(og);og.connect(lp);o.start(t);o.stop(t+dur+1.5)});
+    lp.connect(g);send(g,bell?.7:.5)}
+  const CH=[[41,[57,60,65]],[38,[57,62,65]],[46,[58,62,65]],[48,[55,60,64]],[41,[57,60,65]],[45,[57,60,64]],[43,[55,58,62]],[48,[55,58,64]]];
+  const MEL=[[[72,1.5],[69,.5],[65,1]],[[74,2],[77,1]],[[77,1],[76,.5],[74,.5],[70,1]],[[72,3]],
+             [[69,1],[72,1],[77,1]],[[76,1.5],[74,.5],[72,1]],[[70,1],[74,1],[79,1]],[[76,2],[72,1]]];
+  function bar(n,t0){const [lo,ch]=CH[n%8];piano(lo,t0,B*.9,.22);for(const k of [1,2])ch.forEach(m=>piano(m,t0+k*B,B*.7,.07));
+    let b=0;const second=Math.floor(n/8)%2;for(const [m,d] of MEL[n%8]){piano(m,t0+b*B,d*B,.17);if(second)piano(m+12,t0+b*B,d*B,.05,true);b+=d}}
+  function tick(){while(next<ac.currentTime+.3){bar(step,next);next+=3*B;step++}}
+  return {start(){if(!ac){init();next=ac.currentTime+.15;timer=setInterval(tick,90);tick()}ac.resume();out.gain.cancelScheduledValues(ac.currentTime);
+            out.gain.linearRampToValueAtTime(.75,ac.currentTime+2);playing=true;return true},
+          toggle(){if(!ac)return this.start();if(playing){out.gain.linearRampToValueAtTime(0,ac.currentTime+.4);setTimeout(()=>ac.suspend(),450);playing=false;return false}return this.start()}}})();
+function startMusic(){$('music').classList.add('show');Music.start();$('mbtn').textContent='❚❚'}
+$('mbtn').onclick=()=>{$('mbtn').textContent=Music.toggle()?'❚❚':'▶'};
 
 /* TEST BUTTON: sends a test email, locks nothing. Remove before sending to her. */
 const TEST_HASH='d9dc42ccdf8de7e9ec4102670e44b164e0fc7d4bfe9bd34bb56a5e8286a2deeb'; // sha256 of the code, the code itself isn't in this file
