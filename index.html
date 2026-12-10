@@ -139,6 +139,10 @@
   <p class="tap">break the seal</p>
   <!-- TEST BUTTON: remove before sending to her -->
   <button id="testBtn" style="margin-top:2.2rem;font-family:Inter,sans-serif;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;background:none;border:1px dashed #c33;color:#c33;padding:.5rem .9rem;border-radius:3px;cursor:pointer">do not press</button>
+  <div id="testBox" style="display:none;margin-top:.6rem;gap:.4rem;justify-content:center">
+    <input id="testCode" type="password" inputmode="numeric" placeholder="code" style="width:90px;font-family:Inter,sans-serif;font-size:.8rem;padding:.4rem .5rem;border:1px solid #ccc;border-radius:3px;text-align:center">
+    <button id="testGo" style="font-family:Inter,sans-serif;font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;background:#c33;color:#fff;border:0;padding:.45rem .8rem;border-radius:3px;cursor:pointer">send test</button>
+  </div>
   <p id="testMsg" style="font-family:Inter,sans-serif;font-size:.75rem;margin-top:.6rem;color:#7b7290"></p>
 </section>
 
@@ -259,7 +263,12 @@ function startMusic(){wantPlay=true;$('music').classList.add('show');
 $('mbtn').onclick=()=>{if(!ytReady)return;if(yt.getPlayerState()===YT.PlayerState.PLAYING)yt.pauseVideo();else{yt.unMute();yt.playVideo()}};
 
 /* TEST BUTTON: sends a test email, locks nothing. Remove before sending to her. */
-$('testBtn').onclick=()=>{$('testMsg').textContent='Sending…';
+const TEST_HASH='d9dc42ccdf8de7e9ec4102670e44b164e0fc7d4bfe9bd34bb56a5e8286a2deeb'; // sha256 of the code, the code itself isn't in this file
+async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+$('testBtn').onclick=()=>{$('testBox').style.display='flex';$('testCode').focus()};
+$('testGo').onclick=async()=>{
+  if(await sha($('testCode').value.trim())!==TEST_HASH){$('testMsg').textContent='✗ Wrong code';$('testCode').value='';return}
+  $('testMsg').textContent='Sending…';
   fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
     body:JSON.stringify({access_key:W3F,subject:'Prom answer: TEST',from_name:'Prom invite site',answer:'Test from your prom site. Real answers will look like this.',time:new Date().toLocaleString()})})
   .then(r=>r.json()).then(d=>{$('testMsg').textContent=d.success?'✓ Test sent. Check your email.':'✗ '+(d.message||'Failed')})
