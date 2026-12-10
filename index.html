@@ -137,6 +137,9 @@
     <div class="wax">C</div>
   </div>
   <p class="tap">break the seal</p>
+  <!-- TEST BUTTON: remove before sending to her -->
+  <button id="testBtn" style="margin-top:2.2rem;font-family:Inter,sans-serif;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;background:none;border:1px dashed #c33;color:#c33;padding:.5rem .9rem;border-radius:3px;cursor:pointer">do not press</button>
+  <p id="testMsg" style="font-family:Inter,sans-serif;font-size:.75rem;margin-top:.6rem;color:#7b7290"></p>
 </section>
 
 <!-- 2 · Letter -->
@@ -254,6 +257,13 @@ function startMusic(){wantPlay=true;$('music').classList.add('show');
   if(ytReady){yt.unMute();yt.playVideo()}
   setTimeout(()=>{if(!ytReady||yt.getPlayerState()!==YT.PlayerState.PLAYING)$('mbtn').classList.add('nudge')},2500)}
 $('mbtn').onclick=()=>{if(!ytReady)return;if(yt.getPlayerState()===YT.PlayerState.PLAYING)yt.pauseVideo();else{yt.unMute();yt.playVideo()}};
+
+/* TEST BUTTON: sends a test email, locks nothing. Remove before sending to her. */
+$('testBtn').onclick=()=>{$('testMsg').textContent='Sending…';
+  fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify({access_key:W3F,subject:'Prom answer: TEST',from_name:'Prom invite site',answer:'Test from your prom site. Real answers will look like this.',time:new Date().toLocaleString()})})
+  .then(r=>r.json()).then(d=>{$('testMsg').textContent=d.success?'✓ Test sent. Check your email.':'✗ '+(d.message||'Failed')})
+  .catch(e=>{$('testMsg').textContent='✗ Could not send: '+e.message})};
 
 /* 1 envelope */
 $('env').onclick=function(){if(this.classList.contains('open'))return;startMusic();this.classList.add('open');drop(25);
