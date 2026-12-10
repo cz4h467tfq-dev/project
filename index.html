@@ -302,9 +302,9 @@ function show(v,celebrate){if(v==='yes'){go('s6');if(celebrate)drop(60);pouring=
 $('yes').onclick=()=>choose('yes');
 $('no').onclick=()=>choose('no');
 $('backBtn').onclick=()=>{answer=null;$('confirm').style.display='none';document.querySelector('#s5 .row').style.display='flex'};
-const MAIL='https://formsubmit.co/ajax/laloboom5@gmail.com';
-function notify(v){try{fetch(MAIL,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','Accept':'application/json'},
-  body:JSON.stringify({_subject:v==='yes'?'Prom answer: YES 💜':'Prom answer: no',_template:'box',_captcha:'false',
+const W3F='bc787466-c741-47ad-8caf-dd50b782703f';
+function notify(v){try{fetch('https://api.web3forms.com/submit',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','Accept':'application/json'},
+  body:JSON.stringify({access_key:W3F,subject:v==='yes'?'Prom answer: YES 💜':'Prom answer: no',from_name:'Prom invite site',
     answer:v==='yes'?'She said YES! 💜':'She said no. Be proud you asked.',time:new Date().toLocaleString()})})}catch(e){}}
 $('lockBtn').onclick=()=>{store(answer);notify(answer);show(answer,true)};
 /* already answered? skip straight to the locked answer */
