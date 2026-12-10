@@ -302,9 +302,10 @@ function show(v,celebrate){if(v==='yes'){go('s6');if(celebrate)drop(60);pouring=
 $('yes').onclick=()=>choose('yes');
 $('no').onclick=()=>choose('no');
 $('backBtn').onclick=()=>{answer=null;$('confirm').style.display='none';document.querySelector('#s5 .row').style.display='flex'};
-const NTFY='https://ntfy.sh/charbel-prom-1bd304f854';
-function notify(v){try{fetch(NTFY,{method:'POST',keepalive:true,headers:{'Title':'Prom answer','Tags':v==='yes'?'tada,purple_heart':'cloud'},
-  body:v==='yes'?'She said YES! 💜':'She said no. Be proud you asked.'})}catch(e){}}
+const MAIL='https://formsubmit.co/ajax/laloboom5@gmail.com';
+function notify(v){try{fetch(MAIL,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','Accept':'application/json'},
+  body:JSON.stringify({_subject:v==='yes'?'Prom answer: YES 💜':'Prom answer: no',_template:'box',_captcha:'false',
+    answer:v==='yes'?'She said YES! 💜':'She said no. Be proud you asked.',time:new Date().toLocaleString()})})}catch(e){}}
 $('lockBtn').onclick=()=>{store(answer);notify(answer);show(answer,true)};
 /* already answered? skip straight to the locked answer */
 const prev=stored();if(prev==='yes'||prev==='no'){show(prev,false);startMusic()}
